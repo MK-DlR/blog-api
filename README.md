@@ -104,29 +104,37 @@ To get a local copy up and running, follow these steps.
    cd backend
    npm install
    ```
-3. Set up environment variables<br />
+3. Create a Neon database
+   1. Sign up for a free account at https://neon.tech
+   2. Create a new project
+   3. Open the project dashboard and copy the PostgreSQL connection string
+   4. The connection string should look similar to:
+      ```text
+      postgresql://username:password@host/database?sslmode=require
+      ```
+4. Set up environment variables<br />
    From the root `blog-api` folder:
    ```sh
    cp backend/.env.example backend/.env
    ```
-   Open `backend/.env` and fill in your `DATABASE_URL`, `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
-4. Set up the database<br />
+   Open `backend/.env` and fill in your `DATABASE_URL` (from Neon), `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
+5. Set up the database<br />
    From the `backend` folder:
    ```sh
    npx prisma migrate dev --name init
    ```
-5. Create the admin account<br />
+6. Create the admin account<br />
    Still from the `backend` folder:
    ```sh
    npm run createAdmin
    ```
    This will create the admin user using the credentials in your `.env`.
-6. Start the application<br />
+7. Start the application<br />
    Still from the `backend` folder:
    ```sh
    node app.js
    ```
-7. Open the app
+8. Open the app
    - Viewer: `http://localhost:3000`
    - Admin: `http://localhost:3000/admin`
 
