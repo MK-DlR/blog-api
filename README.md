@@ -99,7 +99,7 @@ To get a local copy up and running, follow these steps.
    git clone https://github.com/MK-DlR/blog-api.git
    cd blog-api
    ```
-2. Install NPM packages
+2. Install dependencies
    ```sh
    cd backend
    npm install
@@ -110,18 +110,18 @@ To get a local copy up and running, follow these steps.
    cp backend/.env.example backend/.env
    ```
    Open `backend/.env` and fill in your `DATABASE_URL`, `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
-4. Set up the database
+4. Set up the database<br />
    From the `backend` folder:
    ```sh
    npx prisma migrate dev --name init
    ```
-5. Create the admin account
+5. Create the admin account<br />
    Still from the `backend` folder:
    ```sh
    npm run createAdmin
    ```
    This will create the admin user using the credentials in your `.env`.
-6. Start the application
+6. Start the application<br />
    Still from the `backend` folder:
    ```sh
    node app.js
