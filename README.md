@@ -122,6 +122,7 @@ To get a local copy up and running, follow these steps.
    From the `backend` folder:
    ```sh
    npx prisma migrate dev --name init
+   npx prisma generate
    ```
 6. Create the admin account<br />
    Still from the `backend` folder:
